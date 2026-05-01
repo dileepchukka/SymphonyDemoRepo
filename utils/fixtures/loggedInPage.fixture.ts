@@ -1,7 +1,5 @@
-// utils/fixtures/user.fixture.ts
-
-import { Browser, Page, TestInfo } from "@playwright/test";
-import { ensureStorageState } from "../sessionManager";
+import { test , Browser, Page, TestInfo } from "@playwright/test";
+import { ensureStorageState } from "@managers/sessionManager";
 
 export type UserFixtures = {
   loggedInPage: Page;
@@ -13,18 +11,27 @@ export const userFixtures = {
     use: (page: Page) => Promise<void>,
     testInfo: TestInfo
   ) => {
-    const tag = testInfo.tags.find(t =>
-      /^@(Admin|Member)\d+$/.test(t)
-    );
 
-    if (!tag) {
-      throw new Error("❌ User tag missing (e.g., @Admin1)");
-    }
+    const tag = await test.step('Extract user tag', async () => {
+      const foundTag = testInfo.tags.find(t =>
+        /^@(Admin|Member)\d+$/.test(t)
+      );
 
-    const { context, page } = await ensureStorageState(browser, tag);
+      if (!foundTag) {
+        throw new Error("❌ User tag missing (e.g., @Admin1)");
+      }
+
+      return foundTag;
+    });
+
+    const { context, page } = await test.step('Create session', async () => {
+      return await ensureStorageState(browser, tag);
+    });
 
     await use(page);
 
-    await context.close();
+    await test.step('Teardown: close context', async () => {
+      await context.close();
+    });
   }
 };

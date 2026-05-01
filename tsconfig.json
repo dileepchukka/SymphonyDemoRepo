@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "CommonJS",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@core/*": ["core/*"],
+      "@utils/*": ["utils/*"],
+      "@components/*": ["utils/components/*"],
+      "@managers/*": ["utils/managers/*"],
+      "@fixtures/*": ["utils/fixtures/*"],
+      "@config/*": ["config/*"],
+      "@env/*": ["environment/*"],
+      "@symphony/*": ["src/symphony/*"],
+      "@modules/*": ["src/symphony/modules/*"],
+      "@workflows/*": ["src/symphony/workflows/*"],
+      "@data/*": ["src/symphony/testData/*"],
+      "@tests/*": ["src/symphony/tests/*"],
+      "@locators/*": ["src/symphony/locators/*", "utils/locators/*"]
+    },
+    "lib": ["DOM", "ES2023"],
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictPropertyInitialization": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "incremental": true,
+    "types": ["node", "@playwright/test"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "core/**/*.ts",
+    "utils/**/*.ts",
+    "config/**/*.ts",
+    "playwright.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "playwright-report",
+    "test-results",
+    "storage",
+    "environment/**/*.env*"
+  ]
+}

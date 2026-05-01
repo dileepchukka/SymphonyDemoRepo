@@ -7,15 +7,21 @@
     "smoke:admin": "npx playwright test --grep \"@Smoke.*@Admin\\d+|@Admin\\d+.*@Smoke\"",
     "regression:admin": "npx playwright test --grep \"@Regression.*@Admin\\d+|@Admin\\d+.*@Regression\"",
     "smoke:member": "npx playwright test --grep \"@Smoke.*@Member\\d+|@Member\\d+.*@Smoke\"",
-    "regression:member": "npx playwright test --grep \"@Regression.*@Member\\d+|@Member\\d+.*@Regression\""
+    "regression:member": "npx playwright test --grep \"@Regression.*@Member\\d+|@Member\\d+.*@Regression\"",
+    "mcp": "npx @playwright/mcp@latest --config ./mcp.config.json",
+    "mcp:headed": "npx @playwright/mcp@latest --config ./mcp.config.json --headed"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@playwright/mcp": "^0.0.71",
     "@playwright/test": "^1.59.1",
     "@types/node": "^25.5.2",
     "dotenv": "^17.4.1"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.4.0"
   }
 }

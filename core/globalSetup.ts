@@ -4,7 +4,7 @@ import path from 'path';
 async function globalSetup() {
   const env = process.env.ENV || 'qa';
 
-  const envFile = `.env.${env}`;
+  const envFile = `environment/.env.${env}`;
   const envPath = path.resolve(process.cwd(), envFile);
 
   const result = dotenv.config({ path: envPath });

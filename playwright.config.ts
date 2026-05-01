@@ -1,17 +1,18 @@
 import { defineConfig, devices } from '@playwright/test';
+import { on } from 'cluster';
 import dotenv from 'dotenv';
 import path from 'path';
 
 const env = process.env.ENV || 'qa';
 dotenv.config({
-  path: path.resolve(__dirname, `.env.${env}`)
+  path: path.resolve(__dirname, `environment/.env.${env}`)
 });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './tests',
+  testDir: './src/symphony/tests',
   /** Global setup function */
   globalSetup: require.resolve('./core/globalSetup'),
   /* Login + session setup can exceed 30s on slow networks */
@@ -26,7 +27,10 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+  ['html'],
+  ['junit', { outputFile: 'test-results/results.xml' }]
+],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     navigationTimeout: 60_000,
@@ -37,14 +41,24 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    trace: 'retain-on-failure'
+    trace: 'on'
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        ...devices['Desktop Chrome'],
+        // Prevent browser permission popups (local network access, notifications, etc.)
+        permissions: [],
+        launchOptions: {
+          args: [
+            '--disable-features=PrivateNetworkAccessPermissionPrompt',
+            '--disable-blink-features=AutomationControlled'
+          ]
+        }
+      },
     },
 
     /* Test against mobile viewports. */

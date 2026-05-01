@@ -1,4 +1,3 @@
-
 # Playwright
 node_modules/
 /test-results/
@@ -6,3 +5,63 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Playwright MCP server (browser profile + outputs)
+/.mcp/
+
+# Captured storage states (per-user login sessions)
+/storage/*.json
+
+# ============================================
+# AGENTS - Do NOT push to ADO
+# ============================================
+/agents/
+
+# ============================================
+# MCP Configuration - Local only
+# ============================================
+mcp.config.json
+
+# ============================================
+# Environment files with credentials
+# ============================================
+/environment/.env.*
+!environment/.env.example
+
+# ============================================
+# Build and Test artifacts
+# ============================================
+tsconfig.tsbuildinfo
+*.log
+*.tsbuildinfo
+
+# ============================================
+# Screenshots and videos from tests
+# ============================================
+*.png
+*.jpg
+*.jpeg
+*.webm
+*.mp4
+
+# ============================================
+# VS Code (Optional - Uncomment if you want to share workspace settings)
+# ============================================
+.vscode/
+*.code-workspace
+
+# ============================================
+# OS Files
+# ============================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================
+# Temporary files
+# ============================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
